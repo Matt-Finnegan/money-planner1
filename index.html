@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Money Planner</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+button {
+  padding: 10px;
+  width: 100%;
+  font-size: 16px;
+}
+.result {
+  font-size: 18px;
+  font-weight: bold;
+}
+.small {
+  font-size: 14px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<h2>💸 Monthly Money Planner</h2>
+
+<div class="card">
+  <label>Monthly Income (£)</label>
+  <input type="number" id="income" value="400">
+
+  <label>Total Monthly Expenses (£)</label>
+  <input type="number" id="expenses" value="300">
+
+  <div class="result" id="leftover"></div>
+</div>
+
+<div class="card">
+  <label>Savings Goal (£)</label>
+  <input type="number" id="goal" value="300">
+
+  <div class="result" id="months"></div>
+  <div class="small" id="date"></div>
+</div>
+
+<script>
+function calculate() {
+  const income = Number(document.getElementById("income").value);
+  const expenses = Number(document.getElementById("expenses").value);
+  const goal = Number(document.getElementById("goal").value);
+
+  const leftover = income - expenses;
+
+  document.getElementById("leftover").innerText =
+    leftover > 0
+      ? `Money left per month: £${leftover}`
+      : `No money left to save`;
+
+  if (leftover > 0) {
+    const monthsNeeded = Math.ceil(goal / leftover);
+    document.getElementById("months").innerText =
+      `Months to reach goal: ${monthsNeeded}`;
+
+    const now = new Date();
+    now.setMonth(now.getMonth() + monthsNeeded);
+    document.getElementById("date").innerText =
+      `Goal reached by: ${now.toLocaleString('default', { month: 'long', year: 'numeric' })}`;
+  } else {
+    document.getElementById("months").innerText = "";
+    document.getElementById("date").innerText = "";
+  }
+}
+
+document.querySelectorAll("input").forEach(input =>
+  input.addEventListener("input", calculate)
+);
+
+calculate();
+</script>
+
+</body>
+</html>
